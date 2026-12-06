@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doruk Ulaş Yıldız — Web Geliştirici</title>
+  <meta name="description" content="Doruk Ulaş Yıldız — Doğuş Üniversitesi Bilgisayar Programcılığı öğrencisi. Kişisel web sitesi, projeler ve iletişim bilgileri.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #FAFAFA;
+      --surface-1: #FFFFFF;
+      --surface-2: #F4F4F5;
+      --ink: #09090B;
+      --ink-muted: #52525B;
+      --ink-subtle: #71717A;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --accent: #18181B;
+      --accent-hover: #27272A;
+      --accent-soft: #F4F4F5;
+      --status: #16A34A;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--canvas);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav.links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.18s var(--ease);
+    }
+
+    nav.links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      display: inline-block;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.16s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-1);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 13px;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status);
+    }
+
+    .hero h1 {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(34px, 4.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero-role {
+      font-size: clamp(18px, 2.1vw, 22px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin-bottom: 28px;
+      line-height: 1.68;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .kv-key {
+      color: var(--ink-subtle);
+      flex-shrink: 0;
+    }
+
+    .kv-val {
+      color: var(--ink);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .section-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-num {
+      font-size: 12px;
+      color: var(--ink-subtle);
+    }
+
+    .section-title {
+      font-family: "Inter", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* About */
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 64ch;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      line-height: 1.72;
+    }
+
+    .about-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Featured Project */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+
+    .project-name {
+      font-family: "Inter", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .project-desc {
+      color: var(--ink-muted);
+      font-size: 14.8px;
+      margin-bottom: 16px;
+      line-height: 1.62;
+    }
+
+    .project-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .project-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14.2px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .project-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Project visual breakdown panel */
+    .arch-panel {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .arch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .arch-item {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .arch-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .arch-item-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .mini-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Skills & Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .skill-group {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-group:first-of-type {
+      padding-top: 0;
+    }
+
+    .skill-group:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .skill-cat {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-bottom: 4px;
+    }
+
+    .skill-items {
+      font-size: 14.5px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .edu-school {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .edu-degree {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .edu-period {
+      display: inline-block;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+      background: var(--surface-2);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .edu-courses-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-bottom: 8px;
+    }
+
+    .edu-courses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-lead {
+      font-family: "Inter", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      color: var(--ink);
+      max-width: 30ch;
+    }
+
+    .contact-sub {
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 52ch;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .contact-item-label {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-item-label svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .contact-item-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s var(--ease);
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 13.5px;
+      color: var(--ink-subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Language toggle (pure CSS - works even without JS) */
+    .page-wrap [data-l="en"] { display: none !important; }
+    #lang-en:checked ~ .page-wrap [data-l="tr"] { display: none !important; }
+    #lang-en:checked ~ .page-wrap [data-l="en"] { display: block !important; }
+    #lang-en:checked ~ .page-wrap span[data-l="en"],
+    #lang-en:checked ~ .page-wrap a[data-l="en"],
+    #lang-en:checked ~ .page-wrap em[data-l="en"] { display: inline !important; }
+    #lang-en:checked ~ .page-wrap .btn[data-l="en"],
+    #lang-en:checked ~ .page-wrap .status-pill[data-l="en"] { display: inline-flex !important; }
+    #lang-en:checked ~ .page-wrap ul[data-l="en"],
+    #lang-en:checked ~ .page-wrap .about-copy[data-l="en"],
+    #lang-en:checked ~ .page-wrap .edu-courses[data-l="en"] { display: flex !important; }
+
+    #lang-tr:checked ~ .page-wrap .lang-btn-tr,
+    #lang-en:checked ~ .page-wrap .lang-btn-en {
+      background: var(--surface-1);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-grid,
+      .project-card,
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 44px 0 40px;
+      }
+
+      section.block {
+        padding: 40px 0;
+      }
+
+      nav.links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .project-card,
+      .contact-card,
+      .card,
+      .summary-card {
+        padding: 20px;
+      }
+
+      .hero-actions .btn,
+      .project-links .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <input type="radio" name="site-lang" id="lang-tr" class="lang-radio" checked>
+  <input type="radio" name="site-lang" id="lang-en" class="lang-radio">
+  <div class="page-wrap">
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">D</span>
+        <span>Doruk Ulaş Yıldız</span>
+      </a>
+
+      <nav class="links" aria-label="Ana menü">
+        <a href="#hakkimda" data-l="tr">Hakkımda</a>
+        <a href="#hakkimda" data-l="en">About</a>
+        <a href="#proje" data-l="tr">Projeler</a>
+        <a href="#proje" data-l="en">Projects</a>
+        <a href="#yetenekler" data-l="tr">Yetenekler</a>
+        <a href="#yetenekler" data-l="en">Skills</a>
+        <a href="#iletisim" data-l="tr">İletişim</a>
+        <a href="#iletisim" data-l="en">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <label for="lang-tr" class="lang-btn lang-btn-tr">TR</label>
+          <label for="lang-en" class="lang-btn lang-btn-en">EN</label>
+        </div>
+        <a href="cv.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>CV</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill" data-l="tr">
+            <span class="status-dot"></span>
+            30 İş Günü Zorunlu Staj Arıyorum · İstanbul
+          </div>
+          <div class="status-pill" data-l="en">
+            <span class="status-dot"></span>
+            Looking for a 30-Day Mandatory Internship · Istanbul
+          </div>
+
+          <h1>Doruk Ulaş Yıldız</h1>
+          <p class="hero-role" data-l="tr">Web Geliştirici · Bilgisayar Programcılığı</p>
+          <p class="hero-role" data-l="en">Web Developer · Computer Programming</p>
+
+          <p class="hero-lead" data-l="tr">
+            Doğuş Üniversitesi Bilgisayar Programcılığı son sınıf öğrencisiyim. HTML, CSS, JavaScript ve Supabase ile uçtan uca web uygulamaları geliştiriyorum. 30 iş günlük zorunlu stajım için yazılım geliştirme ekiplerinde görev almak istiyorum.
+          </p>
+          <p class="hero-lead" data-l="en">
+            Final-year Computer Programming student at Doğuş University. I build and deploy web applications with HTML, CSS, JavaScript, and Supabase, and I am looking for a 30-business-day mandatory internship on a software team.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#iletisim" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span data-l="tr">İletişime Geç</span>
+              <span data-l="en">Get in Touch</span>
+            </a>
+            <a href="cv.html" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-l="tr">CV'yi Görüntüle</span>
+              <span data-l="en">View Resume</span>
+            </a>
+            <a href="https://github.com/doruk321" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="Kısa bilgiler">
+          <div class="summary-head">
+            <span class="summary-title" data-l="tr">Kısa Özet</span>
+            <span class="summary-title" data-l="en">Quick Profile</span>
+            <span class="mono" style="font-size:12px; color:var(--ink-subtle);">2026</span>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span class="kv-key" data-l="tr">Üniversite</span>
+              <span class="kv-key" data-l="en">University</span>
+              <span class="kv-val">Doğuş Üniversitesi</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key" data-l="tr">Bölüm</span>
+              <span class="kv-key" data-l="en">Program</span>
+              <span class="kv-val" data-l="tr">Bilgisayar Programcılığı</span>
+              <span class="kv-val" data-l="en">Computer Programming</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key" data-l="tr">Konum</span>
+              <span class="kv-key" data-l="en">Location</span>
+              <span class="kv-val">Sancaktepe, İstanbul</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key" data-l="tr">Staj Süresi</span>
+              <span class="kv-key" data-l="en">Internship</span>
+              <span class="kv-val" data-l="tr">30 İş Günü (Zorunlu)</span>
+              <span class="kv-val" data-l="en">30 Business Days</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key" data-l="tr">Odak Alanı</span>
+              <span class="kv-key" data-l="en">Focus</span>
+              <span class="kv-val">Web / Frontend</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key" data-l="tr">İngilizce</span>
+              <span class="kv-key" data-l="en">English</span>
+              <span class="kv-val">B2</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HAKKIMDA -->
+    <section id="hakkimda" class="block">
+      <div class="container section-grid">
+        <div class="section-label">
+          <span class="section-num mono">01</span>
+          <h2 class="section-title" data-l="tr">Hakkımda</h2>
+          <h2 class="section-title" data-l="en">About</h2>
+        </div>
+
+        <div class="about-copy" data-l="tr">
+          <p>
+            Bilgisayar Programcılığı eğitimim boyunca sadece derslerle sınırlı kalmayıp kendi başıma çalışan web projeleri üretmeye odaklandım. Bir fikri tasarımından veritabanına, kullanıcı girişinden canlı yayına kadar tek başıma ayağa kaldırırken en çok şey öğrendiğimi fark ettim.
+          </p>
+          <p>
+            Şu anda <strong>30 iş günlük zorunlu stajımı</strong> yapabileceğim bir yazılım veya web ekibi arıyorum. Hızlı öğrenmeye, kod incelemelerinden geri bildirim almaya ve gerçek ürünlerde sorumluluk üstlenmeye hazırım.
+          </p>
+        </div>
+
+        <div class="about-copy" data-l="en">
+          <p>
+            During my Computer Programming studies, I focused on learning by building working web applications from scratch — handling everything from layout and styling to database structure, authentication, and deployment.
+          </p>
+          <p>
+            I am currently looking for a <strong>30-business-day mandatory internship</strong> on a software or web development team where I can learn from experienced developers and contribute to real projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJELER -->
+    <section id="proje" class="block">
+      <div class="container section-grid">
+        <div class="section-label">
+          <span class="section-num mono">02</span>
+          <h2 class="section-title" data-l="tr">Projeler</h2>
+          <h2 class="section-title" data-l="en">Projects</h2>
+        </div>
+
+        <div class="projects-stack">
+        <!-- PROJE 1: Erişilebilir Okuyucu (Chrome Eklentisi) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta mono">
+              <span data-l="tr">Chrome Eklentisi (Manifest V3) · Erişilebilirlik</span>
+              <span data-l="en">Chrome Extension (Manifest V3) · Accessibility</span>
+              <span>·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="project-name" data-l="tr">Erişilebilir Okuyucu</h3>
+            <h3 class="project-name" data-l="en">Accessible Reader</h3>
+            <p class="project-desc" data-l="tr">
+              Görme engelli, az gören ve okuma güçlüğü yaşayan kullanıcılar için web sayfalarını sadeleştirip sesli okuyan, yapay zekâ destekli Chrome eklentisi.
+            </p>
+            <p class="project-desc" data-l="en">
+              An AI-assisted Chrome extension built for visually impaired, low-vision, and dyslexic users to simplify web pages and read them aloud.
+            </p>
+
+            <ul class="project-bullets" data-l="tr">
+              <li>Reklam ve dikkat dağıtan öğeleri temizleyen, yüksek kontrastlı odak ve okuma modu geliştirdim.</li>
+              <li>ElevenLabs (arka planda sonraki paragrafı ön yüklemeli) ve tarayıcı Web Speech API destekli sesli okuma sistemi kurdum.</li>
+              <li>Google Gemini API ile seçilen metinleri Türkçe özetleyen, sadeleştiren ve soruları yanıtlayan asistan ekledim.</li>
+              <li>Yazı boyutu, satır aralığı, hız ve tema ayarlarını yerel olarak (chrome.storage) saklayan kişiselleştirme paneli yaptım.</li>
+            </ul>
+
+            <ul class="project-bullets" data-l="en">
+              <li>Built a distraction-free, high-contrast reading mode that strips ads and popups from web pages.</li>
+              <li>Implemented text-to-speech with ElevenLabs (with next-paragraph pre-fetching) and automatic Web Speech API fallback.</li>
+              <li>Integrated Google Gemini API to summarize, simplify, and answer questions about selected page content.</li>
+              <li>Added persistent user settings for font size, line spacing, reading speed, and light/dark theme via chrome.storage.</li>
+            </ul>
+
+            <div class="tag-row">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Chrome Manifest V3</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">ElevenLabs TTS</span>
+              <span class="tag">Web Speech API</span>
+              <span class="tag">Node.js / Express</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/doruk321/projelerim/tree/main/erisibilir-okuyucu" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="arch-panel" aria-label="Proje modülleri">
+            <div class="arch-header mono">
+              <span>Manifest V3</span>
+              <span>v1.2</span>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Odak &amp; Okuma Modu</span>
+                <span data-l="en">Focus &amp; Reader Mode</span>
+                <span class="mini-badge">UI</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Yüksek kontrastlı sade ekran, paragrafa tıklayarak okuma ve tema ayarları.</div>
+              <div class="arch-item-sub" data-l="en">High-contrast clean view, click-to-read paragraphs, and custom typography.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Sesli Okuma (TTS)</span>
+                <span data-l="en">Text-to-Speech</span>
+                <span class="mini-badge">Audio</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">ElevenLabs doğal ses + gecikmesiz ön yükleme ve dahili Web Speech yedeklemesi.</div>
+              <div class="arch-item-sub" data-l="en">ElevenLabs natural voices with pre-fetching and built-in Web Speech fallback.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Yapay Zekâ Asistanı</span>
+                <span data-l="en">AI Assistant</span>
+                <span class="mini-badge">Gemini</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Seçilen metni özetleme, sadeleştirme ve doğrudan tarayıcıdan güvenli API iletişimi.</div>
+              <div class="arch-item-sub" data-l="en">Text summarization, simplification, and direct client-side API requests.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-meta mono">
+              <span data-l="tr">Canlı Web Uygulaması</span>
+              <span data-l="en">Live Web Application</span>
+              <span>·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="project-name">DorukBoost</h3>
+            <p class="project-desc" data-l="tr">
+              Müşteri, çalışan ve yönetici akışlarını tek bir yerde toplayan, canlı mesajlaşma ve sipariş takipli web uygulaması.
+            </p>
+            <p class="project-desc" data-l="en">
+              A full-flow web application with order tracking, real-time messaging, and separate panels for customers, staff, and admins.
+            </p>
+
+            <ul class="project-bullets" data-l="tr">
+              <li>Üyelik, profil, fiyat hesaplama, kupon ve sipariş takibi ekranlarını baştan sona geliştirdim.</li>
+              <li>Müşteri, çalışan ve yönetici için ayrı paneller kurup yetkilendirmeyi Supabase ile yönettim.</li>
+              <li>Sipariş bazlı canlı mesajlaşma ve Discord üzerinden otomatik bildirim sistemi ekledim.</li>
+              <li>Netlify üzerinde özel alan adı (dorukboost.com) ile yayına aldım.</li>
+            </ul>
+
+            <ul class="project-bullets" data-l="en">
+              <li>Built user accounts, profiles, dynamic pricing, coupon codes, and order tracking.</li>
+              <li>Created separate panels for customers, staff, and admins with Supabase auth and role access.</li>
+              <li>Added real-time per-order chat and automated Discord notifications.</li>
+              <li>Deployed to production on Netlify with a custom domain (dorukboost.com).</li>
+            </ul>
+
+            <div class="tag-row">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Netlify</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://dorukboost.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span data-l="tr">Siteyi İncele</span>
+                <span data-l="en">Live Site</span>
+              </a>
+              <a href="https://github.com/doruk321/dorukboost" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="arch-panel" aria-label="Proje modülleri">
+            <div class="arch-header mono">
+              <span data-l="tr">Uygulama Yapısı</span>
+              <span data-l="en">App Structure</span>
+              <span>dorukboost.com</span>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Müşteri Ekranı</span>
+                <span data-l="en">Customer Panel</span>
+                <span class="mini-badge">Auth</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Fiyat hesaplama, kupon uygulama, sipariş takibi ve canlı sohbet.</div>
+              <div class="arch-item-sub" data-l="en">Price calculator, coupons, order tracking, and live chat.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Çalışan &amp; Yönetici Panelleri</span>
+                <span data-l="en">Staff &amp; Admin Panels</span>
+                <span class="mini-badge">Roles</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Sipariş atama, durum güncelleme ve rol bazlı erişim kontrolü.</div>
+              <div class="arch-item-sub" data-l="en">Order assignment, status updates, and role-based access control.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Veritabanı &amp; Bildirimler</span>
+                <span data-l="en">Database &amp; Alerts</span>
+                <span class="mini-badge">Realtime</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Supabase PostgreSQL tabloları, canlı mesajlaşma ve Discord bildirimleri.</div>
+              <div class="arch-item-sub" data-l="en">Supabase PostgreSQL tables, live messaging, and Discord alerts.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJE 2: Kampüs Kütüphanesi Otomasyonu (C++) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta mono">
+              <span data-l="tr">C++ Konsol Uygulaması · Grup Projesi</span>
+              <span data-l="en">C++ Console Application · Team Project</span>
+              <span>·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="project-name" data-l="tr">Kampüs Kütüphanesi Otomasyonu</h3>
+            <h3 class="project-name" data-l="en">Campus Library Management System</h3>
+            <p class="project-desc" data-l="tr">
+              Doğuş Üniversitesi Veri Yapıları (BLP 205) dersi final projesi. Kitap kataloğu, duyuru panosu, ödünç bekleme sırası ve kampüs rota analizini tek bir C++ uygulamasında birleştirir.
+            </p>
+            <p class="project-desc" data-l="en">
+              Data Structures (BLP 205) final project at Doğuş University. Combines book catalog, announcements, borrowing queue, and campus route analysis in a single C++ console application.
+            </p>
+
+            <ul class="project-bullets" data-l="tr">
+              <li>4 modüllü ekip projesinde <strong>Modül 4 (Graf ve Kampüs Rota Analizi)</strong> kısmını geliştirdim.</li>
+              <li>2B komşuluk matrisi ile kampüs birimleri arasındaki bağlantıları ve mesafeleri modelledim.</li>
+              <li>BFS, DFS ve Dijkstra algoritmaları ile kampüs içi en kısa rota hesaplamasını yazdım.</li>
+              <li>Diğer modüllerle ortak veri yapıları üzerinden entegre edip test senaryolarını doğruladım.</li>
+            </ul>
+
+            <ul class="project-bullets" data-l="en">
+              <li>Owned <strong>Module 4 (Graph &amp; Campus Route Analysis)</strong> in a 4-module team project.</li>
+              <li>Modeled campus buildings and distances using a 2D adjacency matrix.</li>
+              <li>Implemented BFS, DFS, and Dijkstra’s algorithm for shortest campus path calculation.</li>
+              <li>Integrated with shared data structures and verified behavior across test scenarios.</li>
+            </ul>
+
+            <div class="tag-row">
+              <span class="tag">C++11</span>
+              <span class="tag" data-l="tr">Veri Yapıları</span>
+              <span class="tag" data-l="en">Data Structures</span>
+              <span class="tag">BFS / DFS</span>
+              <span class="tag">Dijkstra</span>
+              <span class="tag" data-l="tr">Komşuluk Matrisi</span>
+              <span class="tag" data-l="en">Adjacency Matrix</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/BLP205-2026-GUZ-FINAL-PROJESI/BLP205-2026-GUZ-FINAL-PROJESI-GRUP-01" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="arch-panel" aria-label="Proje modülleri">
+            <div class="arch-header mono">
+              <span>BLP 205</span>
+              <span>C++11</span>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Modül 4 — Graf &amp; Rota (Benim Kısmım)</span>
+                <span data-l="en">Module 4 — Graph &amp; Routing (My Role)</span>
+                <span class="mini-badge">Dijkstra</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">2B komşuluk matrisi, BFS/DFS gezintisi ve en kısa kampüs rotası.</div>
+              <div class="arch-item-sub" data-l="en">2D adjacency matrix, BFS/DFS traversal, and shortest path routing.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Bağlı Liste, Yığın &amp; Kuyruk</span>
+                <span data-l="en">Linked Lists, Stack &amp; Queue</span>
+                <span class="mini-badge">Core</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Kitap kataloğu, duyuru panosu, işlem geri alma (Undo) ve ödünç sırası.</div>
+              <div class="arch-item-sub" data-l="en">Book catalog, announcements, undo history, and borrowing waitlist.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Sıralama &amp; Arama</span>
+                <span data-l="en">Sorting &amp; Search</span>
+                <span class="mini-badge">Algo</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Bubble, Insertion, Quick Sort ve ID bazlı Binary Search.</div>
+              <div class="arch-item-sub" data-l="en">Bubble, Insertion, Quick Sort, and ID-based Binary Search.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJE 4: Sayı Tahmin Oyunu & Skor Yönetimi (C# / WinForms / SQLite) -->
+        <article class="project-card">
+          <div>
+            <div class="project-meta mono">
+              <span data-l="tr">C# Masaüstü Uygulaması · .NET WinForms</span>
+              <span data-l="en">C# Desktop Application · .NET WinForms</span>
+              <span>·</span>
+              <span>2026</span>
+            </div>
+            <h3 class="project-name" data-l="tr">Sayı Tahmin Oyunu &amp; Skor Yönetimi</h3>
+            <h3 class="project-name" data-l="en">Number Guessing Game &amp; Score Manager</h3>
+            <p class="project-desc" data-l="tr">
+              SQLite veritabanı destekli, çok formlu kullanıcı girişi, skor sıralama ve SQL dışa aktarma özelliklerine sahip C# Windows Forms masaüstü uygulaması.
+            </p>
+            <p class="project-desc" data-l="en">
+              A multi-form C# Windows Forms desktop application featuring player login, SQLite score persistence, sorting, and SQL backup export.
+            </p>
+
+            <ul class="project-bullets" data-l="tr">
+              <li>Oyuncu girişi, karşılama ve oyun ekranları arasında geçiş yapan çok formlu WinForms arayüzü geliştirdim.</li>
+              <li>Microsoft.Data.Sqlite ile skor ekleme, listeleme, sıralama ve silme (CRUD) işlemlerini parametrik sorgularla yazdım.</li>
+              <li>Oyun skorlarını şablon dosya üzerinden yeni klasör oluşturarak .sql yedek dosyası olarak dışa aktarma modülü ekledim.</li>
+            </ul>
+
+            <ul class="project-bullets" data-l="en">
+              <li>Built a multi-form WinForms desktop UI covering player login, welcome flow, and gameplay.</li>
+              <li>Implemented parameterized SQLite CRUD operations for saving, sorting, and deleting game scores.</li>
+              <li>Added a file export module that generates .sql backup files from a template directory.</li>
+            </ul>
+
+            <div class="tag-row">
+              <span class="tag">C#</span>
+              <span class="tag">.NET WinForms</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">CRUD</span>
+              <span class="tag">OOP</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/doruk321/projelerim/tree/main/Dogus_Sayi_Tahmin_Oyunu" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="arch-panel" aria-label="Proje modülleri">
+            <div class="arch-header mono">
+              <span>.NET 10</span>
+              <span>WinForms</span>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">Çok Formlu Arayüz</span>
+                <span data-l="en">Multi-Form UI</span>
+                <span class="mini-badge">UI</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">LoginForm, WelcomeForm ve oyun ekranı ile oyuncu değiştirme akışı.</div>
+              <div class="arch-item-sub" data-l="en">LoginForm, WelcomeForm, and main game screen with player switching.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">SQLite Veritabanı</span>
+                <span data-l="en">SQLite Database</span>
+                <span class="mini-badge">CRUD</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Parametrik sorgularla skor kaydetme, sıralama ve silme yönetimi.</div>
+              <div class="arch-item-sub" data-l="en">Parameterized queries for saving, sorting, and deleting scores.</div>
+            </div>
+
+            <div class="arch-item">
+              <div class="arch-item-title">
+                <span data-l="tr">SQL Dışa Aktarma</span>
+                <span data-l="en">SQL Export</span>
+                <span class="mini-badge">I/O</span>
+              </div>
+              <div class="arch-item-sub" data-l="tr">Skor geçmişini otomatik klasör oluşturarak .sql dosyasına yedekleme.</div>
+              <div class="arch-item-sub" data-l="en">Exports score history into generated .sql backup files.</div>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YETENEKLER & EĞİTİM -->
+    <section id="yetenekler" class="block">
+      <div class="container section-grid">
+        <div class="section-label">
+          <span class="section-num mono">03</span>
+          <h2 class="section-title" data-l="tr">Yetenekler &amp; Eğitim</h2>
+          <h2 class="section-title" data-l="en">Skills &amp; Education</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 data-l="tr">Teknik Bilgiler</h3>
+            <h3 data-l="en">Technical Skills</h3>
+
+            <div class="skill-group">
+              <div class="skill-cat">Web</div>
+              <div class="skill-items">HTML, CSS, JavaScript</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat" data-l="tr">Veritabanı</div>
+              <div class="skill-cat" data-l="en">Database</div>
+              <div class="skill-items">PostgreSQL, SQL, Supabase</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat" data-l="tr">Programlama (Temel)</div>
+              <div class="skill-cat" data-l="en">Languages (Basic)</div>
+              <div class="skill-items">Python, Java, C++, C#</div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-cat" data-l="tr">Araçlar</div>
+              <div class="skill-cat" data-l="en">Tools</div>
+              <div class="skill-items">Git, GitHub, Netlify, VS Code</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-l="tr">Eğitim</h3>
+            <h3 data-l="en">Education</h3>
+
+            <div class="edu-school">Doğuş Üniversitesi</div>
+            <div class="edu-degree" data-l="tr">Bilgisayar Programcılığı (Ön Lisans)</div>
+            <div class="edu-degree" data-l="en">Associate Degree in Computer Programming</div>
+            <div class="edu-period mono" data-l="tr">İstanbul · Devam Ediyor</div>
+            <div class="edu-period mono" data-l="en">Istanbul · Present</div>
+
+            <div class="edu-courses-title" data-l="tr">İlgili Dersler</div>
+            <div class="edu-courses-title" data-l="en">Relevant Coursework</div>
+            <div class="edu-courses" data-l="tr">
+              <span class="tag">Web Programlama</span>
+              <span class="tag">Algoritma ve Programlama</span>
+              <span class="tag">Nesne Yönelimli Programlama</span>
+              <span class="tag">Veritabanı Yönetimi</span>
+            </div>
+            <div class="edu-courses" data-l="en">
+              <span class="tag">Web Programming</span>
+              <span class="tag">Algorithms &amp; Programming</span>
+              <span class="tag">Object-Oriented Programming</span>
+              <span class="tag">Database Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="block">
+      <div class="container section-grid">
+        <div class="section-label">
+          <span class="section-num mono">04</span>
+          <h2 class="section-title" data-l="tr">İletişim</h2>
+          <h2 class="section-title" data-l="en">Contact</h2>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-lead" data-l="tr">Staj fırsatları veya tanışmak için bana doğrudan ulaşabilirsin.</div>
+            <div class="contact-lead" data-l="en">Feel free to reach out for internship opportunities or to connect.</div>
+          </div>
+
+          <p class="contact-sub" data-l="tr">
+            30 iş günü zorunlu stajım için İstanbul'da ofis, hibrit veya uzaktan çalışmaya uygunum. Mail veya telefon üzerinden hızlıca dönüş yapıyorum.
+          </p>
+          <p class="contact-sub" data-l="en">
+            Available for a 30-business-day mandatory internship (on-site in Istanbul, hybrid, or remote). I respond quickly via email or phone.
+          </p>
+
+          <div class="contact-grid">
+            <a href="mailto:dorukulas@hotmail.com.tr" class="contact-item">
+              <span class="contact-item-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                E-posta
+              </span>
+              <span class="contact-item-val">dorukulas@hotmail.com.tr</span>
+            </a>
+
+            <a href="tel:+905448901512" class="contact-item">
+              <span class="contact-item-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span data-l="tr">Telefon</span>
+                <span data-l="en">Phone</span>
+              </span>
+              <span class="contact-item-val mono">0544 890 15 12</span>
+            </a>
+
+            <a href="https://github.com/doruk321" target="_blank" rel="noopener" class="contact-item">
+              <span class="contact-item-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                GitHub
+              </span>
+              <span class="contact-item-val">github.com/doruk321</span>
+            </a>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" class="btn btn-primary" onclick="copyEmail()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-l="tr">E-postayı Kopyala</span>
+              <span data-l="en">Copy Email</span>
+            </button>
+            <a href="cv.html" target="_blank" rel="noopener" class="btn btn-secondary">
+              <span data-l="tr">CV'yi Aç / PDF Kaydet</span>
+              <span data-l="en">Open Resume / Save PDF</span>
+            </a>
+            <span id="copyMsg" class="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Doruk Ulaş Yıldız</span>
+      <span data-l="tr">Sancaktepe, İstanbul</span>
+      <span data-l="en">Sancaktepe, Istanbul</span>
+    </div>
+  </footer>
+  </div>
+
+  <script>
+    function copyEmail() {
+      const email = 'dorukulas@hotmail.com.tr';
+      const msg = document.getElementById('copyMsg');
+      const isEn = document.getElementById('lang-en').checked;
+      const showMsg = () => {
+        msg.textContent = isEn ? 'Copied to clipboard' : 'E-posta kopyalandı';
+        msg.classList.add('show');
+        setTimeout(() => msg.classList.remove('show'), 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showMsg).catch(showMsg);
+      } else {
+        showMsg();
+      }
+    }
+  </script>
+</body>
+</html>
